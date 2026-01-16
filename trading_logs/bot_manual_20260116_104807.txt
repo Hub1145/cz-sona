@@ -1,0 +1,219 @@
+[2026-01-16 10:48:07 UTC] [SYSTEM  ] 🧪 MANUAL TEST MODE - Immediate order placement
+[2026-01-16 10:48:07 UTC] [SYSTEM  ] ================================================================================
+[2026-01-16 10:48:07 UTC] [SYSTEM  ] PHEMEX SOLUSDT TRADING BOT - MANUAL MODE
+[2026-01-16 10:48:07 UTC] [SYSTEM  ] ================================================================================
+[2026-01-16 10:48:07 UTC] [SYSTEM  ] Symbol: SOLUSDT | Leverage: 8x | Risk: 99.0%
+[2026-01-16 10:48:07 UTC] [SYSTEM  ] TP: 0.7% / 0.2% | SL: 5%
+[2026-01-16 10:48:07 UTC] [SYSTEM  ] 🧪 MANUAL TEST MODE
+[2026-01-16 10:48:07 UTC] [SYSTEM  ] - Immediate order placement: True
+[2026-01-16 10:48:07 UTC] [SYSTEM  ] - Force entry: True
+[2026-01-16 10:48:07 UTC] [SYSTEM  ] - TP test after: 6000s
+[2026-01-16 10:48:07 UTC] [SYSTEM  ] - EOD test after: 6000s
+[2026-01-16 10:48:07 UTC] [SYSTEM  ] ================================================================================
+[2026-01-16 10:48:07 UTC] [API     ] GET https://testnet-api.phemex.com/public/products (Attempt 1/3)
+[2026-01-16 10:48:08 UTC] [SYSTEM  ] Product info loaded: {'priceScale': 0, 'qtyScale': 0, 'contractSize': 1.0, 'qtyStepSize': 0.01, 'priceTickSize': None}
+[2026-01-16 10:48:08 UTC] [SYSTEM  ] Checking for pre-existing positions...
+[2026-01-16 10:48:08 UTC] [API     ] GET https://testnet-api.phemex.com/g-accounts/accountPositions?currency=USDT (Attempt 1/3)
+[2026-01-16 10:48:08 UTC] [SYSTEM  ] ✅ No pre-existing positions found
+[2026-01-16 10:48:08 UTC] [SYSTEM  ] Setting leverage to 8x
+[2026-01-16 10:48:08 UTC] [API     ] PUT https://testnet-api.phemex.com/positions/leverage?leverage=8&symbol=cSOLUSD (Attempt 1/3)
+[2026-01-16 10:48:09 UTC] [SYSTEM  ] ✓ Leverage set successfully
+[2026-01-16 10:48:11 UTC] [SYSTEM  ] Setting position mode to Hedged for SOLUSDT
+[2026-01-16 10:48:11 UTC] [DEBUG   ] === SIGNATURE DEBUG ===
+[2026-01-16 10:48:11 UTC] [DEBUG   ] Path: /g-positions/switch-pos-mode-sync
+[2026-01-16 10:48:11 UTC] [DEBUG   ] Query: symbol=SOLUSDT&targetPosMode=Hedged
+[2026-01-16 10:48:11 UTC] [DEBUG   ] Expiry: 1768560551
+[2026-01-16 10:48:11 UTC] [DEBUG   ] Body:
+[2026-01-16 10:48:11 UTC] [DEBUG   ] Message: /g-positions/switch-pos-mode-syncsymbol=SOLUSDT&targetPosMode=Hedged1768560551
+[2026-01-16 10:48:11 UTC] [API     ] PUT https://testnet-api.phemex.com/g-positions/switch-pos-mode-sync?symbol=SOLUSDT&targetPosMode=Hedged (Attempt 1/3)
+[2026-01-16 10:48:11 UTC] [SYSTEM  ] ✓ Position mode set successfully to Hedged
+[2026-01-16 10:48:13 UTC] [API     ] GET https://testnet-api.phemex.com/g-accounts/accountPositions?currency=USDT (Attempt 1/3)
+[2026-01-16 10:48:13 UTC] [CALC    ] Balance: 1000.0000 USDT | Available: 1000.0000 USDT
+[2026-01-16 10:48:13 UTC] [SYSTEM  ] Fetching 3 months of historical data...
+[2026-01-16 10:48:13 UTC] [API     ] GET https://testnet-api.phemex.com/exchange/public/md/v2/kline/list?from=1757980800&resolution=86400&symbol=SOLUSDT&to=1768521600 (Attempt 1/3)
+[2026-01-16 10:48:14 UTC] [SYSTEM  ] Loaded 122 candles for 1d
+[2026-01-16 10:48:15 UTC] [API     ] GET https://testnet-api.phemex.com/exchange/public/md/v2/kline/list?from=1757980800&resolution=3600&symbol=SOLUSDT&to=1761580799 (Attempt 1/3)
+[2026-01-16 10:48:16 UTC] [API     ] GET https://testnet-api.phemex.com/exchange/public/md/v2/kline/list?from=1761580800&resolution=3600&symbol=SOLUSDT&to=1765180799 (Attempt 1/3)
+[2026-01-16 10:48:18 UTC] [API     ] GET https://testnet-api.phemex.com/exchange/public/md/v2/kline/list?from=1765180800&resolution=3600&symbol=SOLUSDT&to=1768521600 (Attempt 1/3)
+[2026-01-16 10:48:18 UTC] [SYSTEM  ] Loaded 2928 candles for 1h
+[2026-01-16 10:48:19 UTC] [SYSTEM  ] ✓ Historical data loaded
+[2026-01-16 10:48:19 UTC] [ERROR   ] Failed to fetch current open from Binance: 451 Client Error:  for url: https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=1 - falling back to Phemex data
+[2026-01-16 10:48:19 UTC] [CALC    ] Fallback current open: $146.19
+[2026-01-16 10:48:19 UTC] [CALC    ] ================================================================================
+[2026-01-16 10:48:19 UTC] [CALC    ] MARKET DATA CALCULATION
+[2026-01-16 10:48:19 UTC] [CALC    ] ================================================================================
+[2026-01-16 10:48:19 UTC] [CALC    ] Previous Day (2026-01-15):
+[2026-01-16 10:48:19 UTC] [CALC    ]   Open=146.19, High=146.46, Low=140.80, Close=142.06
+[2026-01-16 10:48:19 UTC] [CALC    ] Current Day (2026-01-16): Open=146.19
+[2026-01-16 10:48:19 UTC] [CALC    ] CPR TC=143.63, P=143.11, BC=142.58
+[2026-01-16 10:48:19 UTC] [CALC    ] EMA 21=136.35, EMA 50=137.83
+[2026-01-16 10:48:19 UTC] [CALC    ] ================================================================================
+[2026-01-16 10:48:19 UTC] [WS      ] WebSocket manager thread started
+[2026-01-16 10:48:19 UTC] [WS      ] WebSocket manager loop started
+[2026-01-16 10:48:19 UTC] [WS      ] Attempting WebSocket connect...
+[2026-01-16 10:48:20 UTC] [WS      ] ================================================================================
+[2026-01-16 10:48:20 UTC] [WS      ] WebSocket connection opened
+[2026-01-16 10:48:20 UTC] [WS      ] ================================================================================
+[2026-01-16 10:48:20 UTC] [WS      ] Step 1: Authenticating...
+[2026-01-16 10:48:20 UTC] [ERROR   ] Failed to authenticate, retrying...
+[2026-01-16 10:48:24 UTC] [WS      ] Step 2: Subscribing to trades...
+[2026-01-16 10:48:24 UTC] [WS      ] Step 3: Subscribing to AOP (g-orders/positions)...
+[2026-01-16 10:48:24 UTC] [TEST    ] ================================================================================
+[2026-01-16 10:48:24 UTC] [SYSTEM  ] ✓ Order subscription test scheduled
+[2026-01-16 10:48:24 UTC] [TEST    ] Testing order subscription...
+[2026-01-16 10:48:24 UTC] [TEST    ] ================================================================================
+[2026-01-16 10:48:25 UTC] [WS      ] Step 5.1: Subscribing to 1d klines...
+[2026-01-16 10:48:25 UTC] [WS      ] Step 5.2: Subscribing to 1h klines...
+[2026-01-16 10:48:26 UTC] [TEST    ] ✓ Subscriptions ready
+[2026-01-16 10:48:26 UTC] [WS      ] ================================================================================
+[2026-01-16 10:48:26 UTC] [TEST    ] Fetching active orders...
+[2026-01-16 10:48:26 UTC] [WS      ] ✓ All WebSocket subscriptions complete
+[2026-01-16 10:48:26 UTC] [API     ] GET https://testnet-api.phemex.com/g-orders/activeList?symbol=SOLUSDT (Attempt 1/3)
+[2026-01-16 10:48:26 UTC] [WS      ] 🔔 Position updates are now monitored for SL detection
+[2026-01-16 10:48:26 UTC] [WS      ] ================================================================================
+[2026-01-16 10:48:26 UTC] [WS      ] ✓ WebSocket authenticated
+[2026-01-16 10:48:26 UTC] [WS      ] ✓ WebSocket authenticated
+[2026-01-16 10:48:26 UTC] [WS      ] ✓ Subscription OK (ID:1)
+[2026-01-16 10:48:26 UTC] [WS      ] ✓ Subscription OK (ID:100)
+[2026-01-16 10:48:26 UTC] [WS      ] 📨 AOP_P update received
+[2026-01-16 10:48:26 UTC] [WS      ] ✓ Subscription OK (ID:200)
+[2026-01-16 10:48:26 UTC] [WS      ] ✓ Subscription OK (ID:201)
+[2026-01-16 10:48:26 UTC] [API     ] API Non-zero code: 10002
+[2026-01-16 10:48:26 UTC] [TEST    ] No active orders found
+[2026-01-16 10:48:26 UTC] [TEST    ] ================================================================================
+[2026-01-16 10:48:26 UTC] [SYSTEM  ] ✓ Heartbeat started
+[2026-01-16 10:48:26 UTC] [SYSTEM  ] ✓ Live monitor started
+[2026-01-16 10:48:26 UTC] [SYSTEM  ] Live monitor started
+[2026-01-16 10:48:26 UTC] [SYSTEM  ] === MAIN TRADING LOGIC STARTED ===
+[2026-01-16 10:48:26 UTC] [SYSTEM  ] ✓ Trading logic started
+[2026-01-16 10:48:26 UTC] [SYSTEM  ] Manual test mode - entry check handled by test thread
+[2026-01-16 10:48:29 UTC] [SYSTEM  ] ✓ Bot startup complete - order monitoring active
+[2026-01-16 10:48:34 UTC] [SYSTEM  ] ✓ Manual test thread started
+[2026-01-16 10:48:34 UTC] [TEST    ] ================================================================================
+[2026-01-16 10:48:34 UTC] [SYSTEM  ] ✓ Test monitor started
+[2026-01-16 10:48:34 UTC] [TEST    ] 🧪 Manual test monitor started
+[2026-01-16 10:48:34 UTC] [TEST    ] 🧪 MANUAL TEST MODE - INITIATING IMMEDIATE ENTRY
+[2026-01-16 10:48:34 UTC] [SYSTEM  ] ================================================================================
+[2026-01-16 10:48:34 UTC] [SYSTEM  ] 🟢 BOT IS NOW LIVE - MANUAL MODE
+[2026-01-16 10:48:34 UTC] [TEST    ] ================================================================================
+[2026-01-16 10:48:34 UTC] [SYSTEM  ] Strategy: Long at TC (limit) when price opens above TC
+[2026-01-16 10:48:34 UTC] [API     ] GET https://testnet-api.phemex.com/md/v3/ticker/24hr?symbol=SOLUSDT (Attempt 1/3)
+[2026-01-16 10:48:34 UTC] [SYSTEM  ] TP/SL: Placed AFTER entry fills (GTC orders)
+[2026-01-16 10:48:34 UTC] [SYSTEM  ] Press Ctrl+C to stop
+[2026-01-16 10:48:34 UTC] [SYSTEM  ] ================================================================================
+[2026-01-16 10:48:35 UTC] [SYSTEM  ] Current market price: $143.14
+[2026-01-16 10:48:35 UTC] [TEST    ] Current Price: $143.14
+[2026-01-16 10:48:35 UTC] [TEST    ] Entry Price (offset 0.1%): $143.28
+[2026-01-16 10:48:35 UTC] [TEST    ] Placing test entry order...
+[2026-01-16 10:48:35 UTC] [API     ] GET https://testnet-api.phemex.com/g-accounts/accountPositions?currency=USDT (Attempt 1/3)
+[2026-01-16 10:48:35 UTC] [CALC    ] Position size: 55.2700 SOL (55.27 contracts)
+[2026-01-16 10:48:35 UTC] [CALC    ] Notional: $7919.26 | Margin: $989.91
+[2026-01-16 10:48:35 UTC] [CALC    ] Balance utilization: 99.0% of $1000.00
+[2026-01-16 10:48:35 UTC] [CALC    ] Leverage: 8x | Risk: 99.0%
+[2026-01-16 10:48:35 UTC] [TRADE   ] ================================================================================
+[2026-01-16 10:48:35 UTC] [TRADE   ] PLACING ENTRY ORDER
+[2026-01-16 10:48:35 UTC] [TRADE   ] Entry Price: $143.28
+[2026-01-16 10:48:35 UTC] [TRADE   ] Stop Loss: $136.12 (embedded)
+[2026-01-16 10:48:35 UTC] [TRADE   ] Quantity: 55.27 contracts
+[2026-01-16 10:48:35 UTC] [TRADE   ] ================================================================================
+[2026-01-16 10:48:35 UTC] [TRADE   ] ✓ SL embedded: $136.12 (Rp: 136.12)
+[2026-01-16 10:48:35 UTC] [TRADE   ] Placing Limit Buy order: Qty=55.27 (rounded from 55.2700)
+[2026-01-16 10:48:35 UTC] [API     ] PUT https://testnet-api.phemex.com/g-orders/create?ordType=Limit&orderQtyRq=55.27&posSide=Long&priceRp=143.28&side=Buy&stopLossRp=136.12&symbol=SOLUSDT&timeInForce=GoodTillCancel (Attempt 1/3)
+[2026-01-16 10:48:36 UTC] [TRADE   ] ✓ Order placed: OrderID=5821f5b4-77d...
+[2026-01-16 10:48:36 UTC] [TRADE   ] ✓ Entry order placed with embedded SL
+[2026-01-16 10:48:36 UTC] [WS      ] 📨 AOP_P update received
+[2026-01-16 10:48:36 UTC] [WS      ] 📨 Processing 2 order update(s)
+[2026-01-16 10:48:36 UTC] [TRADE   ] ================================================================================
+[2026-01-16 10:48:36 UTC] [TRADE   ] 🎉 ENTRY FILLED: 55.2700/55.2700 contracts
+[2026-01-16 10:48:36 UTC] [TRADE   ] ================================================================================
+[2026-01-16 10:48:36 UTC] [WS      ] 📨 Processing position update(s) for SL detection
+[2026-01-16 10:48:36 UTC] [WS      ] 📨 AOP_P update received
+[2026-01-16 10:48:36 UTC] [WS      ] 📨 Processing 1 order update(s)
+[2026-01-16 10:48:36 UTC] [WS      ] 📨 Processing position update(s) for SL detection
+[2026-01-16 10:48:37 UTC] [API     ] GET https://testnet-api.phemex.com/g-orders/activeList?symbol=SOLUSDT (Attempt 1/3)
+[2026-01-16 10:48:37 UTC] [ERROR   ] Could not fetch active orders for verification
+[2026-01-16 10:48:37 UTC] [SYSTEM  ] Position lifecycle manager started
+[2026-01-16 10:48:37 UTC] [SYSTEM  ] EOD exit time: 22:59 UTC
+[2026-01-16 10:48:37 UTC] [SYSTEM  ] ✓ Position manager started
+[2026-01-16 10:48:37 UTC] [TEST    ] 📅 TP hit test scheduled in 6000 seconds
+[2026-01-16 10:48:37 UTC] [TEST    ] 📅 EOD exit test scheduled in 6000 seconds
+[2026-01-16 10:48:37 UTC] [TEST    ] ================================================================================
+[2026-01-16 10:48:37 UTC] [TEST    ] ✓ MANUAL TEST ORDER PLACED
+[2026-01-16 10:48:37 UTC] [TEST    ] Monitor the logs for order fills and TP/SL placement
+[2026-01-16 10:48:37 UTC] [TEST    ] ================================================================================
+[2026-01-16 10:48:38 UTC] [TRADE   ] Confirming position...
+[2026-01-16 10:48:38 UTC] [API     ] GET https://testnet-api.phemex.com/g-accounts/accountPositions?currency=USDT (Attempt 1/3)
+[2026-01-16 10:48:38 UTC] [TRADE   ] ================================================================================
+[2026-01-16 10:48:38 UTC] [TRADE   ] POSITION OPENED
+[2026-01-16 10:48:38 UTC] [TRADE   ] Entry: $143.12 | Qty: 55.27
+[2026-01-16 10:48:38 UTC] [TRADE   ] TP: $144.12 (Normal TP 0.7%)
+[2026-01-16 10:48:38 UTC] [TRADE   ] SL: $136.12 (embedded in entry)
+[2026-01-16 10:48:38 UTC] [TRADE   ] ================================================================================
+[2026-01-16 10:48:38 UTC] [TRADE   ] Placing TP Limit order at $144.12
+[2026-01-16 10:48:38 UTC] [TRADE   ] Placing Limit Sell order (posSide=Long): Qty=55.27
+[2026-01-16 10:48:38 UTC] [API     ] PUT https://testnet-api.phemex.com/g-orders/create?ordType=Limit&orderQtyRq=55.27&posSide=Long&priceRp=144.12&reduceOnly=true&side=Sell&symbol=SOLUSDT&timeInForce=GoodTillCancel (Attempt 1/3)
+[2026-01-16 10:48:39 UTC] [TRADE   ] ✓ Order placed: OrderID=acd53eef-95e...
+[2026-01-16 10:48:39 UTC] [TRADE   ] ✓ TP order placed
+[2026-01-16 10:48:39 UTC] [TRADE   ] ================================================================================
+[2026-01-16 10:48:39 UTC] [WS      ] 📨 AOP_P update received
+[2026-01-16 10:48:39 UTC] [TRADE   ] ✓ POSITION CONFIGURED (SL embedded, TP active)
+[2026-01-16 10:48:39 UTC] [TRADE   ] ================================================================================
+[2026-01-16 10:48:39 UTC] [API     ] GET https://testnet-api.phemex.com/g-accounts/accountPositions?currency=USDT (Attempt 1/3)
+[2026-01-16 10:48:39 UTC] [WS      ] 📨 Processing 1 order update(s)
+[2026-01-16 10:48:39 UTC] [WS      ] 📨 Processing position update(s) for SL detection
+[2026-01-16 10:48:39 UTC] [CALC    ] Balance: 995.2539 USDT | Available: 201.5696 USDT
+[2026-01-16 10:48:56 UTC] [MONITOR ] ================================================================================
+[2026-01-16 10:48:56 UTC] [MONITOR ] 🤖 BOT STATUS
+[2026-01-16 10:48:56 UTC] [MONITOR ] ================================================================================
+[2026-01-16 10:48:56 UTC] [MONITOR ] Time: 2026-01-16 10:48:56 UTC
+[2026-01-16 10:48:56 UTC] [MONITOR ] Mode: MANUAL
+[2026-01-16 10:48:56 UTC] [MONITOR ] --------------------------------------------------------------------------------
+[2026-01-16 10:48:56 UTC] [MONITOR ] Position: 🟢 ACTIVE
+[2026-01-16 10:48:56 UTC] [MONITOR ] Pending Entry Order: ⚪ NO
+[2026-01-16 10:48:56 UTC] [MONITOR ] Entry Price: $143.12 | Qty: 55.27
+[2026-01-16 10:48:56 UTC] [MONITOR ] TP: $144.12 | SL: $136.12
+[2026-01-16 10:48:56 UTC] [MONITOR ] ================================================================================
+[2026-01-16 10:49:26 UTC] [MONITOR ] ================================================================================
+[2026-01-16 10:49:26 UTC] [MONITOR ] 🤖 BOT STATUS
+[2026-01-16 10:49:26 UTC] [MONITOR ] ================================================================================
+[2026-01-16 10:49:26 UTC] [MONITOR ] Time: 2026-01-16 10:49:26 UTC
+[2026-01-16 10:49:26 UTC] [MONITOR ] Mode: MANUAL
+[2026-01-16 10:49:26 UTC] [MONITOR ] --------------------------------------------------------------------------------
+[2026-01-16 10:49:26 UTC] [MONITOR ] Position: 🟢 ACTIVE
+[2026-01-16 10:49:26 UTC] [MONITOR ] Pending Entry Order: ⚪ NO
+[2026-01-16 10:49:26 UTC] [MONITOR ] Entry Price: $143.12 | Qty: 55.27
+[2026-01-16 10:49:26 UTC] [MONITOR ] TP: $144.12 | SL: $136.12
+[2026-01-16 10:49:26 UTC] [MONITOR ] ================================================================================
+[2026-01-16 10:49:56 UTC] [MONITOR ] ================================================================================
+[2026-01-16 10:49:56 UTC] [MONITOR ] 🤖 BOT STATUS
+[2026-01-16 10:49:56 UTC] [MONITOR ] ================================================================================
+[2026-01-16 10:49:56 UTC] [MONITOR ] Time: 2026-01-16 10:49:56 UTC
+[2026-01-16 10:49:56 UTC] [MONITOR ] Mode: MANUAL
+[2026-01-16 10:49:56 UTC] [MONITOR ] --------------------------------------------------------------------------------
+[2026-01-16 10:49:56 UTC] [MONITOR ] Position: 🟢 ACTIVE
+[2026-01-16 10:49:56 UTC] [MONITOR ] Pending Entry Order: ⚪ NO
+[2026-01-16 10:49:56 UTC] [MONITOR ] Entry Price: $143.12 | Qty: 55.27
+[2026-01-16 10:49:56 UTC] [MONITOR ] TP: $144.12 | SL: $136.12
+[2026-01-16 10:49:56 UTC] [MONITOR ] ================================================================================
+[2026-01-16 10:50:26 UTC] [MONITOR ] ================================================================================
+[2026-01-16 10:50:26 UTC] [MONITOR ] 🤖 BOT STATUS
+[2026-01-16 10:50:26 UTC] [MONITOR ] ================================================================================
+[2026-01-16 10:50:26 UTC] [MONITOR ] Time: 2026-01-16 10:50:26 UTC
+[2026-01-16 10:50:26 UTC] [MONITOR ] Mode: MANUAL
+[2026-01-16 10:50:26 UTC] [MONITOR ] --------------------------------------------------------------------------------
+[2026-01-16 10:50:26 UTC] [MONITOR ] Position: 🟢 ACTIVE
+[2026-01-16 10:50:26 UTC] [MONITOR ] Pending Entry Order: ⚪ NO
+[2026-01-16 10:50:26 UTC] [MONITOR ] Entry Price: $143.12 | Qty: 55.27
+[2026-01-16 10:50:26 UTC] [MONITOR ] TP: $144.12 | SL: $136.12
+[2026-01-16 10:50:26 UTC] [MONITOR ] ================================================================================
+[2026-01-16 10:50:56 UTC] [MONITOR ] ================================================================================
+[2026-01-16 10:50:56 UTC] [MONITOR ] 🤖 BOT STATUS
+[2026-01-16 10:50:56 UTC] [MONITOR ] ================================================================================
+[2026-01-16 10:50:56 UTC] [MONITOR ] Time: 2026-01-16 10:50:56 UTC
+[2026-01-16 10:50:56 UTC] [MONITOR ] Mode: MANUAL
+[2026-01-16 10:50:56 UTC] [MONITOR ] --------------------------------------------------------------------------------
+[2026-01-16 10:50:56 UTC] [MONITOR ] Position: 🟢 ACTIVE
+[2026-01-16 10:50:56 UTC] [MONITOR ] Pending Entry Order: ⚪ NO
+[2026-01-16 10:50:56 UTC] [MONITOR ] Entry Price: $143.12 | Qty: 55.27
+[2026-01-16 10:50:56 UTC] [MONITOR ] TP: $144.12 | SL: $136.12
+[2026-01-16 10:50:56 UTC] [MONITOR ] ================================================================================
